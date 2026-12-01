@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/inter";
+
+/*
+ * Landing palette (see DESIGN.md → Landing → Palette). A neutral, faintly
+ * cool ink scale (no warm tint) carries every surface and text; color comes
+ * only from the palette tokens below: marker inks for doodles/icons, a pass
+ * green for check marks, and the card gradients (in :root, as images).
+ */
+@theme {
+  --color-gray-50: #f7f7f9;
+  --color-gray-100: #ededf1;
+  --color-gray-200: #dcdce3;
+  --color-gray-300: #c4c4ce;
+  --color-gray-400: #a3a3b0;
+  --color-gray-500: #868694;
+  --color-gray-600: #6a6a78;
+  --color-gray-700: #4a4a56;
+  --color-gray-800: #2e2e38;
+  --color-gray-825: #25252e;
+  --color-gray-850: #1e1e26;
+  --color-gray-900: #18181e;
+  --color-gray-925: #121217;
+  --color-gray-950: #0a0a0f;
+
+  /*
+   * Palette: Ultraviolet + Acid. Vivid violet/cobalt/magenta cards; acid lime
+   * is Spar's one signal (underlines, check marks, step rings), pink and blue
+   * are secondary icon inks. Illustration only, never body text or links.
+   */
+  --color-mark-1: #c8f560;
+  --color-mark-2: #ff7ad9;
+  --color-mark-3: #6ea8ff;
+  --color-underline: #c8f560;
+  --color-pass: #c8f560;
+
+  --color-error-300: #ee9696;
+
+  /* Semantic tokens (what components are styled against) */
+  --color-background: var(--color-gray-950);
+  --color-foreground: var(--color-gray-50);
+  --color-card: var(--color-gray-925);
+  --color-card-foreground: var(--color-gray-50);
+  --color-primary: var(--color-gray-50);
+  --color-primary-foreground: var(--color-gray-950);
+  --color-secondary: var(--color-gray-900);
+  --color-secondary-foreground: var(--color-gray-50);
+  --color-muted: var(--color-gray-900);
+  /* 7.9:1 on background — body copy, not just captions, uses it. */
+  --color-muted-foreground: var(--color-gray-400);
+  --color-accent: var(--color-gray-850);
+  --color-accent-foreground: var(--color-gray-50);
+  --color-destructive: var(--color-error-300);
+  --color-border: var(--color-gray-825);
+  --color-input: var(--color-gray-825);
+  --color-ring: var(--color-gray-50);
+
+  --font-display:
+    "Space Grotesk Variable", "Inter Variable", ui-sans-serif, system-ui,
+    sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+:root {
+  color-scheme: dark;
+  /* Card gradients; white text is ≥ 5:1 on every stop. */
+  --gradient-1: linear-gradient(140deg, #24105e, #5b2be0);
+  --gradient-2: linear-gradient(140deg, #0e2a80, #2f5bea);
+  --gradient-3: linear-gradient(140deg, #4a0e5e, #b02a9a);
+  --gradient-4: linear-gradient(140deg, #1c1a78, #6a3df0);
+  --gradient-hero: linear-gradient(135deg, #24105e, #3b1bb3 45%, #2f5bea);
+  --gradient-pricing: linear-gradient(150deg, #24105e, #5b2be0 60%, #2f5bea);
+  --gradient-closing: linear-gradient(135deg, #4a0e5e, #b02a9a 45%, #5b2be0);
+  background: var(--color-background);
+  scrollbar-color: var(--color-gray-800) var(--color-background);
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Anchored sections clear the fixed header. */
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+::selection {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+/* The hero mark draws its single stroke once. */
+@keyframes draw-stroke {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/*
+ * Hand-drawn doodles draw their stroke once: on load in the hero, and as
+ * they scroll into view elsewhere where scroll-driven animation exists.
+ */
+.doodle-draw path {
+  stroke-dasharray: 1;
+  animation: draw-stroke 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
+}
+
+@supports (animation-timeline: view()) {
+  .doodle-draw[data-on-view] path {
+    animation-delay: 0s;
+    animation-timeline: view();
+    animation-range: entry 0% cover 35%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doodle-draw path {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
