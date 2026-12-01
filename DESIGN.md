@@ -135,7 +135,7 @@ Chosen over three directions rendered on the real page (Ultraviolet, Ion, Graphi
 | `--gradient-3`       | `#4A0E5E → #B02A9A` (magenta)   | Brand                  |
 | `--gradient-4`       | `#1C1A78 → #6A3DF0` (indigo)    | Updates                |
 | `--gradient-hero`    | violet → `#3B1BB3` → cobalt     | Hero agent session     |
-| `--gradient-pricing` | violet → `#5B2BE0` → cobalt     | Pricing card           |
+| `--gradient-signup`  | violet → `#5B2BE0` → cobalt     | Stay-tuned card        |
 | `--gradient-closing` | magenta → `#B02A9A` → `#5B2BE0` | Closing call to action |
 
 - **Marker inks** (`mark-1` lime, `mark-2` pink `#FF7AD9`, `mark-3` blue `#6EA8FF`, plus `underline` and `pass`, both lime) are illustration only: doodles, icons, checks. Never body text, links or buttons. All are ≥ 8:1 on the floor.
@@ -143,7 +143,7 @@ Chosen over three directions rendered on the real page (Ultraviolet, Ion, Graphi
 
 ### Shapes and type
 
-- **Buttons are pills** (`rounded-full`), primary filled off-white with a `»` icon, secondary outlined. Minimum height 44px; hero/pricing CTAs 52px.
+- **Buttons are pills** (`rounded-full`), primary filled off-white with a `»` icon, secondary outlined. Minimum height 44px; hero/stay-tuned CTAs 52px.
 - **Big cards** use `rounded-[2rem]`; their inner mock panels `rounded-2xl`.
 - **Space Grotesk 700** for every heading, tight tracking (`-0.04em` to `-0.05em`), sizes with `clamp()` so phones get large type without overflow. Inter for body and lead copy.
 - **Sections are centered**: title, hand-drawn underline, lead, then content.

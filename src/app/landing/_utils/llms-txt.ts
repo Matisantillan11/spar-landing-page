@@ -1,7 +1,6 @@
 import {
   CHECKOUT_URL,
   CREATE_COMMAND,
-  PRICE,
   SITE_NAME,
   SITE_URL,
 } from "~/app/_constants/site";
@@ -9,9 +8,10 @@ import {
   FAQ,
   FEATURES,
   HERO,
+  NAV,
   META,
-  PRICING,
   PROBLEM,
+  STAY_TUNED,
   STEPS,
   WHO,
 } from "~/app/landing/_constants/landing-copy";
@@ -25,7 +25,7 @@ import {
 export function renderLlmsTxt() {
   const checkout = CHECKOUT_URL.startsWith("http")
     ? CHECKOUT_URL
-    : `${SITE_URL}/#pricing`;
+    : `${SITE_URL}/${CHECKOUT_URL}`;
   return [
     `# ${SITE_NAME}`,
     "",
@@ -34,7 +34,7 @@ export function renderLlmsTxt() {
     `${HERO.title} ${HERO.lead}`,
     "",
     `- Website: ${SITE_URL}/`,
-    `- Buy: ${checkout}`,
+    `- ${NAV.cta}: ${checkout}`,
     `- Create a project: \`${CREATE_COMMAND}\``,
     `- ${HERO.worksWith}: ${HERO.agentNames.join(", ")}`,
     "",
@@ -65,13 +65,9 @@ export function renderLlmsTxt() {
         `${index + 1}. **${step.title}**${step.command ? ` (\`${step.command}\`)` : ""}: ${step.body}`,
     ),
     "",
-    `## Pricing`,
+    `## ${STAY_TUNED.title}`,
     "",
-    `${PRICING.title} ${PRICE ? `${PRICE} ${PRICING.period}. ` : ""}${PRICING.billing}`,
-    "",
-    ...PRICING.features.map((feature) => `- ${feature}`),
-    "",
-    PRICING.note,
+    `${STAY_TUNED.lead} Sign up: ${SITE_URL}/#stay-tuned`,
     "",
     `## FAQ`,
     "",

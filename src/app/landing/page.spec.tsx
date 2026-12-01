@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import axe from "axe-core";
-import { FAQ, HERO, NAV } from "./_constants/landing-copy";
+import { FAQ, HERO, NAV, STAY_TUNED } from "./_constants/landing-copy";
 import { renderHead } from "./_utils/head";
 import { renderLlmsTxt } from "./_utils/llms-txt";
 import { getStructuredData, serializeJsonLd } from "./_utils/structured-data";
@@ -43,8 +43,45 @@ describe("Landing page", () => {
     expect(await navigator.clipboard.readText()).toBe(
       "npm create spar@latest my-app",
     );
-    expect(screen.getByRole("status")).toHaveTextContent(HERO.copied);
+    expect(screen.getByText(HERO.copied)).toHaveRole("status");
   });
+
+  it("has a newsletter form that posts a required, labelled email", () => {
+    render(<LandingPage />);
+    const input = screen.getByLabelText(STAY_TUNED.label);
+    expect(input).toHaveAttribute("type", "email");
+    expect(input).toHaveAttribute("name", "email_address");
+    expect(input).toBeRequired();
+    const form = input.closest("form")!;
+    expect(form).toHaveAttribute("method", "post");
+    expect(
+      within(form).getByRole("button", { name: STAY_TUNED.cta }),
+    ).toHaveAttribute("type", "submit");
+  });
+
+  it.each([
+    ["success", STAY_TUNED.success],
+    ["failed", STAY_TUNED.failed],
+  ])(
+    "subscribes in place and announces a %s result",
+    async (kitStatus, message) => {
+      const fetchMock = vi
+        .fn()
+        .mockResolvedValue(new Response(JSON.stringify({ status: kitStatus })));
+      vi.stubGlobal("fetch", fetchMock);
+      const user = userEvent.setup();
+      render(<LandingPage />);
+      await user.type(
+        screen.getByLabelText(STAY_TUNED.label),
+        "ada@example.com",
+      );
+      await user.click(screen.getByRole("button", { name: STAY_TUNED.cta }));
+      const body = fetchMock.mock.calls[0][1].body as FormData;
+      expect(body.get("email_address")).toBe("ada@example.com");
+      expect(await screen.findByText(message)).toBeInTheDocument();
+      vi.unstubAllGlobals();
+    },
+  );
 
   // Keyboard toggling is native to <summary> (jsdom lacks it); `pnpm audit:a11y` checks it in Chromium.
   it("opens an FAQ answer", async () => {
@@ -91,5 +128,6 @@ describe("SEO and LLM output", () => {
     expect(text.startsWith("# Spar\n\n> ")).toBe(true);
     for (const item of FAQ.items) expect(text).toContain(item.question);
     expect(text).toContain("npm create spar@latest my-app");
+    expect(text).toContain(STAY_TUNED.lead);
   });
 });

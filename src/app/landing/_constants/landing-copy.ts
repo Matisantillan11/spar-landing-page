@@ -18,7 +18,7 @@ export const NAV = {
   links: [
     { href: "#features", label: "Features" },
     { href: "#how-it-works", label: "How it works" },
-    { href: "#pricing", label: "Pricing" },
+    { href: "#stay-tuned", label: "Stay tuned" },
     { href: "#faq", label: "FAQ" },
   ],
   cta: "Get Spar",
@@ -231,21 +231,16 @@ export const STEPS: { title: string; items: LandingStep[] } = {
   ],
 };
 
-export const PRICING = {
-  title: "One plan. Unlimited projects.",
-  lead: "A monthly subscription to the boilerplate and everything it learns next.",
-  plan: "Spar",
-  period: "per month",
-  billing: "Billed monthly. Cancel any time.",
-  features: [
-    "Unlimited projects, for you or your clients",
-    "Every new version while you’re subscribed",
-    "The full agent layer: guides, skills and tools",
-    "Ship your products commercially, closed or open source",
-    "Keep every project you created if you cancel",
-  ],
-  cta: "Get Spar",
-  note: "You can’t resell or redistribute Spar itself, as a starter kit, template or code generator.",
+export const STAY_TUNED = {
+  title: "Want Spar for your next project?",
+  lead: "Spar launches soon. Join the list and we’ll email you on launch day, then a short note when a new feature ships.",
+  label: "Email address",
+  placeholder: "you@example.com",
+  cta: "Notify me",
+  sending: "Subscribing…",
+  success: "You’re on the list. Check your inbox to confirm your email.",
+  failed: "That didn’t work. Check your email address and try again.",
+  note: "No spam. Unsubscribe any time.",
 };
 
 export const FAQ: { title: string; items: LandingQuestion[] } = {

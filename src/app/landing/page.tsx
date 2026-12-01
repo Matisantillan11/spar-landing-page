@@ -2,7 +2,7 @@ import Closing from "./_components/closing";
 import Faq from "./_components/faq";
 import Features from "./_components/features";
 import Hero from "./_components/hero";
-import Pricing from "./_components/pricing";
+import StayTuned from "./_components/stay-tuned";
 import Problem from "./_components/problem";
 import SiteFooter from "./_components/site-footer";
 import SiteHeader from "./_components/site-header";
@@ -19,7 +19,7 @@ export default function LandingPage() {
         <Features />
         <Who />
         <Steps />
-        <Pricing />
+        <StayTuned />
         <Faq />
         <Closing />
       </main>

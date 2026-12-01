@@ -72,7 +72,7 @@
   --gradient-3: linear-gradient(140deg, #4a0e5e, #b02a9a);
   --gradient-4: linear-gradient(140deg, #1c1a78, #6a3df0);
   --gradient-hero: linear-gradient(135deg, #24105e, #3b1bb3 45%, #2f5bea);
-  --gradient-pricing: linear-gradient(150deg, #24105e, #5b2be0 60%, #2f5bea);
+  --gradient-signup: linear-gradient(150deg, #24105e, #5b2be0 60%, #2f5bea);
   --gradient-closing: linear-gradient(135deg, #4a0e5e, #b02a9a 45%, #5b2be0);
   background: var(--color-background);
   scrollbar-color: var(--color-gray-800) var(--color-background);
